@@ -1,0 +1,33 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: go-blog_db
+    environment:
+      POSTGRES_USER: bloguser
+      POSTGRESS_PASSWORD: blogpass
+      POSTGRESS_DB: go-blog
+    ports:
+      - "5432:5432"
+    volumes:
+      - go-blog_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bloguser -d go-blog"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+  db_test:
+    image: postgres:16-alpine
+    container_name: go-blog_db_test
+    environment:
+      POSTGRES_USER: bloguser
+      POSTGRES_PASSWORD: blogpass
+      POSTGRES_DB: go-blog_test
+    ports:
+      - "5433:5432"
+    volumes:
+      - go-blog_pgdata_test:/var/lib/postgresql/data
+volumes:
+  go-blog_pgdata:
+  go-blog_pgdata_test:

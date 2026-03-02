@@ -1,0 +1,14 @@
+# Compiled binary
+go-blog
+*.exe
+
+# Never commit secrets
+.env
+.env.local
+
+# Test binaries
+*.test
+
+# IDE files
+.idea/
+vscode/
